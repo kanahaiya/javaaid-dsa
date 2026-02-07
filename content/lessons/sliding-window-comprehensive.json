@@ -1,0 +1,616 @@
+{
+  "id": "sliding-window-comprehensive",
+  "title": "Sliding Window Technique - Complete Guide",
+  "category": "sliding-window",
+  "difficulty": "medium",
+  "estimatedTime": 45,
+  "overview": {
+    "summary": "Master the sliding window technique - a powerful optimization pattern that transforms O(n²) brute force solutions into elegant O(n) algorithms by maintaining a dynamic window of elements.",
+    "useCases": [
+      "Finding maximum/minimum sum subarrays of fixed size",
+      "Longest substring problems with constraints",
+      "Variable-size window optimization problems",
+      "Stream processing and real-time analytics"
+    ],
+    "prerequisites": [
+      "Basic array/string operations",
+      "Understanding of two pointers technique",
+      "Time complexity analysis"
+    ]
+  },
+  "definition": {
+    "concept": "Sliding window is an algorithmic technique that maintains a contiguous subset (window) of elements and efficiently slides it across the data structure to solve optimization problems in linear time.",
+    "intuition": "Instead of recalculating results for every possible subarray, we incrementally update our window by adding new elements and removing old ones, maintaining the window's properties throughout.",
+    "realWorldContext": "Like a photographer adjusting their camera's viewfinder - they don't restart from scratch for each shot, but smoothly pan and adjust the frame to capture the perfect view."
+  },
+  "whenAndWhy": {
+    "decisionChecklist": [
+      "Problem involves contiguous subarrays or substrings",
+      "You need to find optimal (max/min) values in subarrays",
+      "Brute force would require nested loops O(n²)",
+      "Window size is fixed OR can be dynamically adjusted",
+      "Problem has optimal substructure for incremental updates"
+    ],
+    "commonTriggers": [
+      "\"Maximum sum subarray of size k\"",
+      "\"Longest substring with at most k distinct characters\"",
+      "\"Minimum window containing all characters\"",
+      "\"Find all anagrams in a string\"",
+      "\"Smallest subarray with sum ≥ target\""
+    ],
+    "alternatives": [
+      "Prefix sums for range queries (when window operations are complex)",
+      "Two pointers for pair-finding problems",
+      "Dynamic programming for non-contiguous optimization",
+      "Hash maps for frequency-based problems without order"
+    ]
+  },
+  "visualExplanation": {
+    "flowcharts": [
+      "Fixed Window: Initialize → Slide → Update Result",
+      "Variable Window: Expand → Contract → Update Result"
+    ],
+    "diagrams": [
+      "Window movement animation showing left/right pointers",
+      "State transition diagram for window expansion/contraction"
+    ],
+    "pseudoCode": "// Fixed Size Sliding Window\nfunction fixedWindow(arr, k):\n    windowSum = sum(arr[0:k])  // Initialize first window\n    maxSum = windowSum\n    \n    for i from k to len(arr):\n        windowSum = windowSum - arr[i-k] + arr[i]  // Slide window\n        maxSum = max(maxSum, windowSum)\n    \n    return maxSum\n\n// Variable Size Sliding Window\nfunction variableWindow(arr, target):\n    left = 0, sum = 0, minLength = infinity\n    \n    for right from 0 to len(arr):\n        sum += arr[right]  // Expand window\n        \n        while sum >= target:  // Contract window\n            minLength = min(minLength, right - left + 1)\n            sum -= arr[left]\n            left++\n    \n    return minLength",
+    "keyInsights": [
+      "Window slides in one direction, never backwards",
+      "Each element is added once and removed once → O(n) time",
+      "State is maintained incrementally, not recalculated",
+      "Two pointers (left, right) define window boundaries"
+    ]
+  },
+  "interactiveExample": {
+    "id": "max-sum-fixed-window",
+    "title": "Maximum Sum Subarray of Size K",
+    "description": "Find the maximum sum of any contiguous subarray of size k using sliding window technique",
+    "initialInput": {
+      "array": [2, 1, 5, 1, 3, 2],
+      "k": 3
+    },
+    "steps": [
+      {
+        "id": "step1",
+        "stepNumber": 1,
+        "description": "Initialize first window of size k=3",
+        "variables": {
+          "left": 0,
+          "right": 2,
+          "windowSum": 8,
+          "maxSum": 8,
+          "currentWindow": "[2, 1, 5]"
+        },
+        "highlights": ["array[0]", "array[1]", "array[2]"],
+        "explanation": "Calculate sum of first k elements: 2 + 1 + 5 = 8"
+      },
+      {
+        "id": "step2",
+        "stepNumber": 2,
+        "description": "Slide window right: remove arr[0], add arr[3]",
+        "variables": {
+          "left": 1,
+          "right": 3,
+          "windowSum": 7,
+          "maxSum": 8,
+          "currentWindow": "[1, 5, 1]"
+        },
+        "highlights": ["array[1]", "array[2]", "array[3]"],
+        "explanation": "New sum = 8 - 2 + 1 = 7. Max remains 8."
+      },
+      {
+        "id": "step3",
+        "stepNumber": 3,
+        "description": "Slide window right: remove arr[1], add arr[4]",
+        "variables": {
+          "left": 2,
+          "right": 4,
+          "windowSum": 9,
+          "maxSum": 9,
+          "currentWindow": "[5, 1, 3]"
+        },
+        "highlights": ["array[2]", "array[3]", "array[4]"],
+        "explanation": "New sum = 7 - 1 + 3 = 9. New maximum found!"
+      },
+      {
+        "id": "step4",
+        "stepNumber": 4,
+        "description": "Slide window right: remove arr[2], add arr[5]",
+        "variables": {
+          "left": 3,
+          "right": 5,
+          "windowSum": 6,
+          "maxSum": 9,
+          "currentWindow": "[1, 3, 2]"
+        },
+        "highlights": ["array[3]", "array[4]", "array[5]"],
+        "explanation": "New sum = 9 - 5 + 2 = 6. Max remains 9."
+      }
+    ],
+    "canModifyInput": true,
+    "hints": [
+      "Only calculate the first window sum completely",
+      "For subsequent windows, subtract the leaving element and add the entering element",
+      "Keep track of the maximum sum seen so far"
+    ]
+  },
+  "complexity": {
+    "timeComplexity": "O(n) - each element is visited at most twice (once when entering window, once when leaving)",
+    "spaceComplexity": "O(1) for fixed window, O(k) for variable window with additional data structures",
+    "tradeoffs": [
+      "Requires contiguous elements (can't skip elements)",
+      "Window must move in one direction only",
+      "May need additional space for complex window state tracking"
+    ],
+    "whenSuboptimal": [
+      "When you need non-contiguous subarrays",
+      "When window can move backwards",
+      "When recalculation is cheaper than maintaining state"
+    ]
+  },
+  "canonicalProblems": [
+    {
+      "id": "max-sum-subarray-k",
+      "title": "Maximum Sum Subarray of Size K",
+      "description": "Given an array and integer k, find the maximum sum of any contiguous subarray of size k.",
+      "difficulty": "easy",
+      "tags": ["sliding-window", "array", "fixed-size"],
+      "constraints": [
+        "1 ≤ k ≤ array.length ≤ 10^5",
+        "-10^4 ≤ array[i] ≤ 10^4"
+      ],
+      "examples": [
+        {
+          "input": {
+            "arr": [2, 1, 5, 1, 3, 2],
+            "k": 3
+          },
+          "output": 9,
+          "explanation": "Subarray [5, 1, 3] has the maximum sum of 9"
+        },
+        {
+          "input": {
+            "arr": [2, 3, 4, 1, 5],
+            "k": 2
+          },
+          "output": 7,
+          "explanation": "Subarray [3, 4] has the maximum sum of 7"
+        }
+      ],
+      "testCases": [
+        {
+          "id": "test1",
+          "input": {
+            "arr": [2, 1, 5, 1, 3, 2],
+            "k": 3
+          },
+          "expectedOutput": 9,
+          "isHidden": false,
+          "isEdgeCase": false
+        },
+        {
+          "id": "test2",
+          "input": {
+            "arr": [-1, -2, -3, -4],
+            "k": 2
+          },
+          "expectedOutput": -3,
+          "isHidden": false,
+          "isEdgeCase": true,
+          "explanation": "All negative numbers, maximum is -1 + -2 = -3"
+        },
+        {
+          "id": "test3",
+          "input": {
+            "arr": [5],
+            "k": 1
+          },
+          "expectedOutput": 5,
+          "isHidden": false,
+          "isEdgeCase": true,
+          "explanation": "Single element array"
+        }
+      ],
+      "solutions": [
+        {
+          "language": "java",
+          "code": "public class MaxSumSubarray {\n    /**\n     * Find maximum sum of subarray of size k using sliding window\n     * Time: O(n), Space: O(1)\n     */\n    public static int maxSumSubarray(int[] arr, int k) {\n        if (arr == null || arr.length < k || k <= 0) {\n            throw new IllegalArgumentException(\"Invalid input\");\n        }\n        \n        // Calculate sum of first window\n        int windowSum = 0;\n        for (int i = 0; i < k; i++) {\n            windowSum += arr[i];\n        }\n        \n        int maxSum = windowSum;\n        \n        // Slide the window and update sum\n        for (int i = k; i < arr.length; i++) {\n            // Remove leftmost element, add rightmost element\n            windowSum = windowSum - arr[i - k] + arr[i];\n            maxSum = Math.max(maxSum, windowSum);\n        }\n        \n        return maxSum;\n    }\n    \n    // Driver method for testing\n    public static void main(String[] args) {\n        int[] arr1 = {2, 1, 5, 1, 3, 2};\n        System.out.println(maxSumSubarray(arr1, 3)); // Output: 9\n        \n        int[] arr2 = {2, 3, 4, 1, 5};\n        System.out.println(maxSumSubarray(arr2, 2)); // Output: 7\n    }\n}",
+          "explanation": "Java implementation using sliding window with proper error handling and clear variable names",
+          "timeComplexity": "O(n)",
+          "spaceComplexity": "O(1)",
+          "keyPoints": [
+            "Initialize first window sum completely",
+            "Slide window by subtracting left element and adding right element",
+            "Track maximum sum throughout the process",
+            "Handle edge cases with input validation"
+          ],
+          "commonMistakes": [
+            "Recalculating entire window sum each time",
+            "Not handling negative numbers correctly",
+            "Off-by-one errors in loop bounds"
+          ]
+        },
+        {
+          "language": "c",
+          "code": "#include <stdio.h>\n#include <limits.h>\n\n/**\n * Find maximum sum of subarray of size k using sliding window\n * Time: O(n), Space: O(1)\n */\nint maxSumSubarray(int arr[], int n, int k) {\n    // Input validation\n    if (arr == NULL || n < k || k <= 0) {\n        printf(\"Error: Invalid input\\n\");\n        return INT_MIN;\n    }\n    \n    // Calculate sum of first window\n    int windowSum = 0;\n    for (int i = 0; i < k; i++) {\n        windowSum += arr[i];\n    }\n    \n    int maxSum = windowSum;\n    \n    // Slide the window and update sum\n    for (int i = k; i < n; i++) {\n        // Remove leftmost element, add rightmost element\n        windowSum = windowSum - arr[i - k] + arr[i];\n        if (windowSum > maxSum) {\n            maxSum = windowSum;\n        }\n    }\n    \n    return maxSum;\n}\n\n// Driver function for testing\nint main(void) {\n    int arr1[] = {2, 1, 5, 1, 3, 2};\n    int n1 = sizeof(arr1) / sizeof(arr1[0]);\n    printf(\"Max sum (k=3): %d\\n\", maxSumSubarray(arr1, n1, 3)); // Output: 9\n    \n    int arr2[] = {2, 3, 4, 1, 5};\n    int n2 = sizeof(arr2) / sizeof(arr2[0]);\n    printf(\"Max sum (k=2): %d\\n\", maxSumSubarray(arr2, n2, 2)); // Output: 7\n    \n    return 0;\n}",
+          "explanation": "C implementation with proper memory safety checks and overflow considerations",
+          "timeComplexity": "O(n)",
+          "spaceComplexity": "O(1)",
+          "keyPoints": [
+            "Explicit array size parameter to avoid buffer overflows",
+            "Input validation to prevent undefined behavior",
+            "Use of INT_MIN for error indication",
+            "Proper array size calculation using sizeof"
+          ],
+          "commonMistakes": [
+            "Not passing array size parameter",
+            "Integer overflow with large sums",
+            "Accessing array out of bounds"
+          ]
+        },
+        {
+          "language": "python",
+          "code": "from typing import List\n\ndef max_sum_subarray(arr: List[int], k: int) -> int:\n    \"\"\"\n    Find maximum sum of subarray of size k using sliding window.\n    \n    Args:\n        arr: List of integers\n        k: Size of subarray\n    \n    Returns:\n        Maximum sum of any subarray of size k\n    \n    Raises:\n        ValueError: If input is invalid\n    \n    Time: O(n), Space: O(1)\n    \"\"\"\n    # Input validation\n    if not arr or len(arr) < k or k <= 0:\n        raise ValueError(\"Invalid input: array too small or k invalid\")\n    \n    # Calculate sum of first window\n    window_sum = sum(arr[:k])\n    max_sum = window_sum\n    \n    # Slide the window and update sum\n    for i in range(k, len(arr)):\n        # Remove leftmost element, add rightmost element\n        window_sum = window_sum - arr[i - k] + arr[i]\n        max_sum = max(max_sum, window_sum)\n    \n    return max_sum\n\n# Alternative Pythonic implementation\ndef max_sum_subarray_pythonic(arr: List[int], k: int) -> int:\n    \"\"\"\n    More Pythonic version using itertools for educational purposes.\n    Note: Less efficient due to sum() recalculation.\n    \"\"\"\n    if len(arr) < k:\n        raise ValueError(\"Array too small\")\n    \n    return max(sum(arr[i:i+k]) for i in range(len(arr) - k + 1))\n\n# Driver code for testing\nif __name__ == \"__main__\":\n    arr1 = [2, 1, 5, 1, 3, 2]\n    print(f\"Max sum (k=3): {max_sum_subarray(arr1, 3)}\")  # Output: 9\n    \n    arr2 = [2, 3, 4, 1, 5]\n    print(f\"Max sum (k=2): {max_sum_subarray(arr2, 2)}\")  # Output: 7\n    \n    # Test edge cases\n    try:\n        max_sum_subarray([], 1)\n    except ValueError as e:\n        print(f\"Caught expected error: {e}\")",
+          "explanation": "Python implementation with type hints, comprehensive docstring, and Pythonic alternatives",
+          "timeComplexity": "O(n)",
+          "spaceComplexity": "O(1)",
+          "keyPoints": [
+            "Type hints for better code documentation",
+            "Comprehensive docstring with examples",
+            "Proper exception handling with ValueError",
+            "Alternative Pythonic implementation for comparison"
+          ],
+          "commonMistakes": [
+            "Using sum() in loop (makes it O(n*k))",
+            "Not handling empty arrays",
+            "Forgetting to validate k parameter"
+          ]
+        }
+      ],
+      "hints": [
+        "Don't recalculate the entire window sum each time",
+        "Think about what changes when the window slides by one position",
+        "Handle edge cases: empty array, k larger than array size",
+        "Consider integer overflow for large arrays in C/Java"
+      ],
+      "followUps": [
+        "What if we need the actual subarray, not just the sum?",
+        "How would you handle streaming data where array size is unknown?",
+        "Can you solve this with multiple windows simultaneously?",
+        "What if k can change dynamically during processing?"
+      ],
+      "relatedProblems": [
+        "minimum-window-substring",
+        "longest-substring-k-distinct",
+        "subarray-sum-equals-k"
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "language": "java",
+      "code": "// Generic Sliding Window Templates\n\n// Template 1: Fixed Size Window\npublic class FixedSlidingWindow {\n    public static int fixedWindow(int[] arr, int k) {\n        int windowSum = 0;\n        \n        // Initialize first window\n        for (int i = 0; i < k; i++) {\n            windowSum += arr[i];\n        }\n        \n        int result = windowSum; // or whatever operation you need\n        \n        // Slide the window\n        for (int i = k; i < arr.length; i++) {\n            windowSum = windowSum - arr[i - k] + arr[i];\n            result = Math.max(result, windowSum); // update result\n        }\n        \n        return result;\n    }\n}\n\n// Template 2: Variable Size Window\npublic class VariableSlidingWindow {\n    public static int variableWindow(int[] arr, int target) {\n        int left = 0;\n        int windowSum = 0;\n        int result = Integer.MAX_VALUE;\n        \n        for (int right = 0; right < arr.length; right++) {\n            windowSum += arr[right]; // Expand window\n            \n            // Contract window while condition is met\n            while (windowSum >= target && left <= right) {\n                result = Math.min(result, right - left + 1);\n                windowSum -= arr[left];\n                left++;\n            }\n        }\n        \n        return result == Integer.MAX_VALUE ? -1 : result;\n    }\n}",
+      "explanation": "Java templates for both fixed and variable size sliding windows",
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "keyPoints": [
+        "Two main patterns: fixed size and variable size windows",
+        "Fixed size: slide by removing left and adding right",
+        "Variable size: expand with right pointer, contract with left pointer",
+        "Each element processed at most twice"
+      ],
+      "commonMistakes": [
+        "Not initializing the first window properly",
+        "Incorrect loop bounds leading to array access errors",
+        "Forgetting to update window state when sliding"
+      ]
+    }
+  ],
+  "interviewFollowUps": {
+    "variations": [
+      "Handle streaming data where you don't know the total size",
+      "Multiple sliding windows of different sizes simultaneously",
+      "Sliding window on 2D arrays or matrices",
+      "Circular array sliding window",
+      "Sliding window with custom comparison functions"
+    ],
+    "optimizations": [
+      "Memory optimization for very large windows",
+      "Parallel processing of multiple windows",
+      "Early termination when optimal solution found",
+      "Caching intermediate results for repeated queries"
+    ],
+    "boundaryScenarios": [
+      "Empty array or null input",
+      "Window size larger than array",
+      "Window size of 1 or equal to array length",
+      "All elements are the same",
+      "Array with only negative numbers"
+    ],
+    "tradeoffQuestions": [
+      "Time vs space complexity with additional data structures",
+      "Simplicity vs performance for small inputs",
+      "Memory usage vs computation for large windows",
+      "Accuracy vs speed for floating-point operations"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "mistake": "Recalculating window sum from scratch each time",
+      "correction": "Use incremental updates: subtract leaving element, add entering element",
+      "explanation": "This reduces time complexity from O(n*k) to O(n). The key insight is that most of the window remains the same when sliding."
+    },
+    {
+      "mistake": "Off-by-one errors in loop bounds",
+      "correction": "Carefully track window boundaries: left pointer and right pointer positions",
+      "explanation": "Common errors include starting loops at wrong indices or accessing array elements beyond bounds."
+    },
+    {
+      "mistake": "Not handling edge cases properly",
+      "correction": "Always validate input: check for null arrays, k > array.length, k <= 0",
+      "explanation": "Edge cases often reveal bugs in sliding window implementations and are frequently tested in interviews."
+    },
+    {
+      "mistake": "Incorrect window state management in variable-size windows",
+      "correction": "Ensure window contracts properly when condition is violated",
+      "explanation": "Variable-size windows require careful management of when to expand vs contract the window."
+    },
+    {
+      "mistake": "Integer overflow in sum calculations",
+      "correction": "Use appropriate data types (long in Java/C) or check for overflow",
+      "explanation": "Large arrays with large values can cause integer overflow, leading to incorrect results."
+    }
+  ],
+  "practiceProblems": {
+    "easy": [
+      {
+        "id": "average-subarray-k",
+        "title": "Average of Subarrays of Size K",
+        "description": "Find the average of all contiguous subarrays of size k.",
+        "difficulty": "easy",
+        "tags": ["sliding-window", "array", "math"],
+        "hints": ["Use the same sliding window technique but divide by k for average"],
+        "solution_approach": "Apply fixed-size sliding window and divide sum by k"
+      },
+      {
+        "id": "max-consecutive-ones",
+        "title": "Max Consecutive Ones III",
+        "description": "Find the maximum number of consecutive 1s if you can flip at most k zeros.",
+        "difficulty": "easy",
+        "tags": ["sliding-window", "binary-array"],
+        "hints": ["Use variable-size window, expand when zeros ≤ k, contract otherwise"],
+        "solution_approach": "Variable-size window tracking count of zeros"
+      }
+    ],
+    "medium": [
+      {
+        "id": "longest-substring-k-distinct",
+        "title": "Longest Substring with At Most K Distinct Characters",
+        "description": "Find the length of the longest substring with at most k distinct characters.",
+        "difficulty": "medium",
+        "tags": ["sliding-window", "string", "hash-map"],
+        "hints": ["Use hash map to track character frequencies in current window"],
+        "solution_approach": "Variable-size window with frequency map"
+      },
+      {
+        "id": "minimum-window-substring",
+        "title": "Minimum Window Substring",
+        "description": "Find the minimum window in string S that contains all characters of string T.",
+        "difficulty": "medium",
+        "tags": ["sliding-window", "string", "hash-map"],
+        "hints": ["Track required characters and their counts"],
+        "solution_approach": "Variable-size window with character requirement tracking"
+      }
+    ],
+    "hard": [
+      {
+        "id": "sliding-window-maximum",
+        "title": "Sliding Window Maximum",
+        "description": "Find the maximum element in every sliding window of size k.",
+        "difficulty": "hard",
+        "tags": ["sliding-window", "deque", "monotonic-queue"],
+        "hints": ["Use deque to maintain elements in decreasing order"],
+        "solution_approach": "Sliding window with monotonic deque"
+      }
+    ],
+    "bugFixes": [
+      {
+        "id": "fix-sliding-window-bug",
+        "title": "Fix the Sliding Window Bug",
+        "description": "The following code has a bug in the sliding window implementation. Find and fix it.",
+        "buggyCode": "public int maxSum(int[] arr, int k) {\n    int sum = 0;\n    for (int i = 0; i <= arr.length - k; i++) {\n        int currentSum = 0;\n        for (int j = i; j < i + k; j++) {\n            currentSum += arr[j];\n        }\n        sum = Math.max(sum, currentSum);\n    }\n    return sum;\n}",
+        "hint": "This code works but is inefficient. How can you optimize it using sliding window?",
+        "explanation": "The bug is not using sliding window technique - it recalculates sum for each window instead of sliding."
+      }
+    ]
+  },
+  "testHarness": {
+    "inputFormat": "Array of integers and window size k",
+    "sampleTests": [
+      {
+        "name": "Basic Test",
+        "input": {
+          "array": [2, 1, 5, 1, 3, 2],
+          "k": 3
+        },
+        "expectedOutput": 9,
+        "explanation": "Maximum sum subarray [5, 1, 3] = 9"
+      },
+      {
+        "name": "All Negative",
+        "input": {
+          "array": [-1, -2, -3, -4],
+          "k": 2
+        },
+        "expectedOutput": -3,
+        "explanation": "Best we can do with all negative numbers"
+      },
+      {
+        "name": "Single Element",
+        "input": {
+          "array": [42],
+          "k": 1
+        },
+        "expectedOutput": 42,
+        "explanation": "Only one possible window"
+      },
+      {
+        "name": "Large Numbers",
+        "input": {
+          "array": [1000000, 2000000, 3000000],
+          "k": 2
+        },
+        "expectedOutput": 5000000,
+        "explanation": "Test for potential overflow issues"
+      }
+    ],
+    "runInstructions": {
+      "java": "Compile with 'javac MaxSumSubarray.java' and run with 'java MaxSumSubarray'",
+      "c": "Compile with 'gcc -o sliding_window sliding_window.c' and run with './sliding_window'",
+      "python": "Run directly with 'python3 sliding_window.py'"
+    }
+  },
+  "relatedProblems": [
+    {
+      "id": "two-pointers-intro",
+      "title": "Two Pointers Technique",
+      "description": "Foundation technique for sliding window",
+      "difficulty": "easy"
+    },
+    {
+      "id": "subarray-sum-equals-k",
+      "title": "Subarray Sum Equals K",
+      "description": "Find subarrays with specific sum using prefix sums",
+      "difficulty": "medium"
+    },
+    {
+      "id": "longest-substring-without-repeating",
+      "title": "Longest Substring Without Repeating Characters",
+      "description": "Variable-size sliding window on strings",
+      "difficulty": "medium"
+    },
+    {
+      "id": "minimum-size-subarray-sum",
+      "title": "Minimum Size Subarray Sum",
+      "description": "Find smallest subarray with sum ≥ target",
+      "difficulty": "medium"
+    },
+    {
+      "id": "permutation-in-string",
+      "title": "Permutation in String",
+      "description": "Check if string contains permutation of another string",
+      "difficulty": "medium"
+    },
+    {
+      "id": "find-all-anagrams",
+      "title": "Find All Anagrams in a String",
+      "description": "Sliding window with character frequency matching",
+      "difficulty": "medium"
+    },
+    {
+      "id": "longest-repeating-character-replacement",
+      "title": "Longest Repeating Character Replacement",
+      "description": "Variable window with character replacement",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sliding-window-median",
+      "title": "Sliding Window Median",
+      "description": "Maintain median in sliding window using heaps",
+      "difficulty": "hard"
+    }
+  ],
+  "quickRecap": {
+    "flashcards": [
+      {
+        "question": "What is the key insight behind sliding window technique?",
+        "answer": "Instead of recalculating results for each subarray, incrementally update by adding new elements and removing old ones."
+      },
+      {
+        "question": "When should you use fixed-size vs variable-size sliding window?",
+        "answer": "Fixed-size when window size is given/constant. Variable-size when you need to find optimal window size based on conditions."
+      },
+      {
+        "question": "What's the time complexity of sliding window and why?",
+        "answer": "O(n) because each element is added once and removed once, regardless of window operations."
+      },
+      {
+        "question": "How do you slide a window efficiently?",
+        "answer": "Remove the leftmost element and add the new rightmost element, updating window state incrementally."
+      },
+      {
+        "question": "What are common mistakes in sliding window implementation?",
+        "answer": "Recalculating window state from scratch, off-by-one errors, not handling edge cases, integer overflow."
+      }
+    ],
+    "multipleChoice": [
+      {
+        "question": "What is the time complexity of finding maximum sum subarray of size k using sliding window?",
+        "options": ["O(n²)", "O(n*k)", "O(n)", "O(k)"],
+        "correct": 2,
+        "explanation": "Each element is processed at most twice (once added, once removed), giving O(n) time."
+      },
+      {
+        "question": "In variable-size sliding window, when do you typically contract the window?",
+        "options": [
+          "When window size exceeds limit",
+          "When window condition is violated",
+          "When reaching end of array",
+          "When finding optimal solution"
+        ],
+        "correct": 1,
+        "explanation": "Contract window when the maintained condition (like sum ≥ target) is violated."
+      },
+      {
+        "question": "Which data structure is most commonly used with sliding window for tracking frequencies?",
+        "options": ["Array", "Hash Map", "Stack", "Queue"],
+        "correct": 1,
+        "explanation": "Hash maps efficiently track character/element frequencies in the current window."
+      },
+      {
+        "question": "What happens to space complexity when using sliding window with additional tracking?",
+        "options": [
+          "Always O(1)",
+          "Always O(n)",
+          "Depends on what you're tracking",
+          "Always O(k)"
+        ],
+        "correct": 2,
+        "explanation": "Space complexity depends on additional data structures needed (hash maps, etc.)."
+      },
+      {
+        "question": "Which problem pattern is NOT suitable for sliding window?",
+        "options": [
+          "Maximum sum subarray of size k",
+          "Longest substring with k distinct chars",
+          "Finding all pairs with sum equal to target",
+          "Minimum window containing all characters"
+        ],
+        "correct": 2,
+        "explanation": "Finding pairs doesn't require contiguous elements, making two pointers more suitable than sliding window."
+      }
+    ]
+  },
+  "xpReward": 150,
+  "prerequisites": ["two-pointers-intro"],
+  "nextRecommendations": [
+    "minimum-window-substring",
+    "longest-substring-k-distinct",
+    "sliding-window-maximum"
+  ],
+  "tags": [
+    "sliding-window",
+    "array",
+    "string",
+    "optimization",
+    "two-pointers",
+    "interview-favorite"
+  ],
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z"
+}
+
+
+
+

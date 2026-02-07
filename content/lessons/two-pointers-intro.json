@@ -1,0 +1,306 @@
+{
+  "id": "two-pointers-intro",
+  "title": "Two Pointers Technique - Introduction",
+  "category": "two-pointers",
+  "difficulty": "easy",
+  "estimatedTime": 30,
+  "overview": {
+    "summary": "Learn the fundamental two pointers technique for solving array and string problems efficiently.",
+    "useCases": [
+      "Finding pairs in sorted arrays",
+      "Palindrome checking",
+      "Container with most water problems",
+      "Removing duplicates from sorted arrays"
+    ],
+    "prerequisites": [
+      "Basic array operations",
+      "Understanding of sorting"
+    ]
+  },
+  "definition": {
+    "concept": "Two pointers is a technique where we use two pointers to traverse a data structure, typically moving them towards each other or in the same direction.",
+    "intuition": "Instead of using nested loops, we can often solve problems more efficiently by maintaining two pointers and moving them based on certain conditions.",
+    "realWorldContext": "Like having two people search through a sorted list from opposite ends to find a specific sum."
+  },
+  "whenAndWhy": {
+    "decisionChecklist": [
+      "Is the array/string sorted or can be sorted?",
+      "Are you looking for pairs or subarrays?",
+      "Can you eliminate possibilities by comparing elements?",
+      "Would a brute force approach use nested loops?"
+    ],
+    "commonTriggers": [
+      "Find pair with target sum",
+      "Check if string is palindrome",
+      "Remove duplicates from sorted array",
+      "Find container with most water"
+    ],
+    "alternatives": [
+      "Hash maps for unsorted data",
+      "Binary search for single element searches",
+      "Sliding window for subarray problems"
+    ]
+  },
+  "visualExplanation": {
+    "flowcharts": [],
+    "diagrams": [],
+    "pseudoCode": "left = 0, right = array.length - 1\nwhile left < right:\n    if condition_met:\n        return result\n    elif need_larger_sum:\n        left++\n    else:\n        right--",
+    "keyInsights": [
+      "Two pointers eliminate the need for nested loops",
+      "Works best with sorted data",
+      "Can reduce time complexity from O(n²) to O(n)"
+    ]
+  },
+  "interactiveExample": {
+    "id": "two-sum-sorted",
+    "title": "Two Sum in Sorted Array",
+    "description": "Find two numbers that add up to a target sum",
+    "initialInput": {
+      "array": [1, 2, 3, 4, 6, 8, 9],
+      "target": 10
+    },
+    "steps": [
+      {
+        "id": "step1",
+        "stepNumber": 1,
+        "description": "Initialize two pointers at start and end",
+        "variables": {
+          "left": 0,
+          "right": 6,
+          "currentSum": 10,
+          "target": 10
+        },
+        "highlights": ["array[0]", "array[6]"],
+        "explanation": "Start with pointers at opposite ends of the sorted array. Left=0 (value=1), Right=6 (value=9), Sum=1+9=10"
+      },
+      {
+        "id": "step2",
+        "stepNumber": 2,
+        "description": "Check if current sum equals target",
+        "variables": {
+          "left": 0,
+          "right": 6,
+          "currentSum": 10,
+          "target": 10,
+          "found": true
+        },
+        "highlights": ["array[0]", "array[6]"],
+        "explanation": "Current sum (10) equals target (10)! We found our answer: indices 0 and 6"
+      },
+      {
+        "id": "step3",
+        "stepNumber": 3,
+        "description": "New example: Find two numbers that sum to 7",
+        "variables": {
+          "left": 0,
+          "right": 6,
+          "currentSum": 10,
+          "target": 7
+        },
+        "highlights": ["array[0]", "array[6]"],
+        "explanation": "Now let's find two numbers that sum to 7. Current sum (1+9=10) > target (7), so we need to move the right pointer left to decrease the sum"
+      },
+      {
+        "id": "step4",
+        "stepNumber": 4,
+        "description": "Move right pointer left (target is 7, current sum is too high)",
+        "variables": {
+          "left": 0,
+          "right": 5,
+          "currentSum": 9,
+          "target": 7
+        },
+        "highlights": ["array[0]", "array[5]"],
+        "explanation": "Moved right pointer from index 6 to 5. New sum = 1 + 8 = 9. Still greater than target (7), so continue moving right pointer left"
+      },
+      {
+        "id": "step5",
+        "stepNumber": 5,
+        "description": "Found the target sum of 7!",
+        "variables": {
+          "left": 0,
+          "right": 4,
+          "currentSum": 7,
+          "target": 7,
+          "found": true
+        },
+        "highlights": ["array[0]", "array[4]"],
+        "explanation": "Moved right pointer to index 4. New sum = 1 + 6 = 7. Perfect! We found two numbers that sum to our target of 7. Answer: indices 0 and 4"
+      }
+    ],
+    "canModifyInput": true,
+    "hints": [
+      "If sum is too small, move left pointer right",
+      "If sum is too large, move right pointer left"
+    ]
+  },
+  "complexity": {
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "tradeoffs": [
+      "Requires sorted data or ability to sort",
+      "May not work for all types of problems"
+    ],
+    "whenSuboptimal": [
+      "When data cannot be sorted",
+      "When you need to find all pairs, not just one"
+    ]
+  },
+  "canonicalProblems": [
+    {
+      "id": "two-sum-sorted",
+      "title": "Two Sum II - Input array is sorted",
+      "description": "Given a sorted array, find two numbers that add up to a target.",
+      "difficulty": "easy",
+      "tags": ["two-pointers", "array"],
+      "constraints": [
+        "Array is sorted in ascending order",
+        "Exactly one solution exists",
+        "Cannot use same element twice"
+      ],
+      "examples": [
+        {
+          "input": {
+            "numbers": [2, 7, 11, 15],
+            "target": 9
+          },
+          "output": [1, 2],
+          "explanation": "numbers[0] + numbers[1] = 2 + 7 = 9"
+        }
+      ],
+      "testCases": [
+        {
+          "id": "test1",
+          "input": {
+            "numbers": [2, 7, 11, 15],
+            "target": 9
+          },
+          "expectedOutput": [1, 2],
+          "isHidden": false,
+          "isEdgeCase": false
+        }
+      ],
+      "solutions": [
+        {
+          "language": "java",
+          "code": "public int[] twoSum(int[] numbers, int target) {\n    int left = 0, right = numbers.length - 1;\n    \n    while (left < right) {\n        int sum = numbers[left] + numbers[right];\n        if (sum == target) {\n            return new int[]{left + 1, right + 1};\n        } else if (sum < target) {\n            left++;\n        } else {\n            right--;\n        }\n    }\n    \n    return new int[]{}; // Should never reach here\n}",
+          "explanation": "Use two pointers from both ends, move based on sum comparison",
+          "timeComplexity": "O(n)",
+          "spaceComplexity": "O(1)",
+          "keyPoints": [
+            "Start from both ends of sorted array",
+            "Move pointers based on sum comparison",
+            "Return 1-indexed positions"
+          ],
+          "commonMistakes": [
+            "Forgetting to return 1-indexed positions",
+            "Not handling the case when no solution exists"
+          ]
+        }
+      ],
+      "hints": [
+        "Since array is sorted, you can eliminate possibilities",
+        "If sum is too small, you need a larger number",
+        "If sum is too large, you need a smaller number"
+      ],
+      "followUps": [
+        "What if the array is not sorted?",
+        "What if you need to find all pairs?",
+        "What if duplicates are allowed?"
+      ],
+      "relatedProblems": [
+        "three-sum",
+        "container-with-most-water"
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "language": "java",
+      "code": "// Two Pointers Template\npublic boolean twoPointersTemplate(int[] arr, int target) {\n    int left = 0, right = arr.length - 1;\n    \n    while (left < right) {\n        int current = arr[left] + arr[right];\n        \n        if (current == target) {\n            return true;\n        } else if (current < target) {\n            left++; // Need larger sum\n        } else {\n            right--; // Need smaller sum\n        }\n    }\n    \n    return false;\n}",
+      "explanation": "Basic two pointers template for finding pairs with target sum",
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "keyPoints": [
+        "Initialize pointers at opposite ends",
+        "Move pointers based on comparison",
+        "Continue until pointers meet"
+      ],
+      "commonMistakes": [
+        "Not checking if array is sorted",
+        "Moving wrong pointer",
+        "Infinite loop conditions"
+      ]
+    }
+  ],
+  "interviewFollowUps": {
+    "variations": [
+      "Find three numbers that sum to target",
+      "Find pair with difference equal to target",
+      "Find closest pair to target sum"
+    ],
+    "optimizations": [
+      "Early termination conditions",
+      "Handling duplicates efficiently",
+      "Memory optimization techniques"
+    ],
+    "boundaryScenarios": [
+      "Empty array",
+      "Single element array",
+      "All elements same",
+      "No valid pairs exist"
+    ],
+    "tradeoffQuestions": [
+      "Time vs space complexity",
+      "Sorted vs unsorted input",
+      "Single solution vs all solutions"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "mistake": "Moving the wrong pointer",
+      "correction": "If sum is too small, move left pointer right. If sum is too large, move right pointer left.",
+      "explanation": "The direction of pointer movement depends on whether you need a larger or smaller sum."
+    },
+    {
+      "mistake": "Not checking if array is sorted",
+      "correction": "Two pointers technique typically requires sorted data to work correctly.",
+      "explanation": "The technique relies on the property that moving pointers in certain directions will increase or decrease the sum predictably."
+    }
+  ],
+  "practiceProblems": {
+    "easy": [
+      {
+        "id": "valid-palindrome",
+        "title": "Valid Palindrome",
+        "description": "Check if a string is a palindrome, ignoring non-alphanumeric characters.",
+        "difficulty": "easy",
+        "tags": ["two-pointers", "string"],
+        "constraints": [],
+        "examples": [],
+        "testCases": [],
+        "solutions": [],
+        "hints": [],
+        "followUps": [],
+        "relatedProblems": []
+      }
+    ],
+    "medium": [],
+    "hard": [],
+    "bugFixes": []
+  },
+  "xpReward": 100,
+  "prerequisites": [],
+  "nextRecommendations": [
+    "three-sum",
+    "container-with-most-water"
+  ],
+  "tags": [
+    "two-pointers",
+    "array",
+    "fundamental"
+  ],
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z"
+}
+

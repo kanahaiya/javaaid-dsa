@@ -1,0 +1,250 @@
+{
+  "id": "sliding-window-intro",
+  "title": "Sliding Window Technique - Introduction",
+  "category": "sliding-window",
+  "difficulty": "easy",
+  "estimatedTime": 25,
+  "overview": {
+    "summary": "Master the sliding window technique for solving subarray and substring problems efficiently.",
+    "useCases": [
+      "Finding maximum sum subarray of size k",
+      "Longest substring without repeating characters",
+      "Minimum window substring problems"
+    ],
+    "prerequisites": [
+      "Basic array operations",
+      "Understanding of subarrays"
+    ]
+  },
+  "definition": {
+    "concept": "Sliding window is a technique where we maintain a window of elements and slide it across the data structure to find optimal subarrays or substrings.",
+    "intuition": "Instead of recalculating from scratch for each position, we add new elements and remove old ones as we slide the window.",
+    "realWorldContext": "Like looking through a moving window of a train - you see new scenery as old scenery disappears."
+  },
+  "whenAndWhy": {
+    "decisionChecklist": [
+      "Are you looking for subarrays or substrings?",
+      "Is there a fixed or variable window size?",
+      "Can you maintain some property while sliding?",
+      "Would brute force require nested loops?"
+    ],
+    "commonTriggers": [
+      "Maximum/minimum sum subarray of size k",
+      "Longest substring with condition",
+      "Count of subarrays with property"
+    ],
+    "alternatives": [
+      "Prefix sums for range queries",
+      "Two pointers for pair problems",
+      "Dynamic programming for complex optimization"
+    ]
+  },
+  "visualExplanation": {
+    "flowcharts": [],
+    "diagrams": [],
+    "pseudoCode": "window_start = 0\nfor window_end in range(len(array)):\n    # Expand window\n    add array[window_end] to window\n    \n    # Contract window if needed\n    while window_condition_violated:\n        remove array[window_start] from window\n        window_start++\n    \n    # Update result if needed\n    update_result()",
+    "keyInsights": [
+      "Maintains a window that slides across the data",
+      "Can be fixed size or variable size",
+      "Reduces time complexity from O(n²) to O(n)"
+    ]
+  },
+  "interactiveExample": {
+    "id": "max-sum-subarray",
+    "title": "Maximum Sum Subarray of Size K",
+    "description": "Find the maximum sum of any subarray of size k",
+    "initialInput": {
+      "array": [2, 1, 5, 1, 3, 2],
+      "k": 3
+    },
+    "steps": [
+      {
+        "id": "step1",
+        "stepNumber": 1,
+        "description": "Initialize window with first k elements",
+        "variables": {
+          "windowStart": 0,
+          "windowEnd": 2,
+          "currentSum": 8,
+          "maxSum": 8
+        },
+        "highlights": ["windowStart", "windowEnd"],
+        "explanation": "Start with the first window of size k"
+      }
+    ],
+    "canModifyInput": true,
+    "hints": [
+      "Add new element, subtract the element that's leaving the window",
+      "Keep track of the maximum sum seen so far"
+    ]
+  },
+  "complexity": {
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1) for fixed window, O(k) for variable window with tracking",
+    "tradeoffs": [
+      "Requires careful window management",
+      "May need additional data structures for complex conditions"
+    ],
+    "whenSuboptimal": [
+      "When window size is very large relative to array size",
+      "When the problem doesn't have optimal substructure"
+    ]
+  },
+  "canonicalProblems": [
+    {
+      "id": "max-sum-subarray-k",
+      "title": "Maximum Sum Subarray of Size K",
+      "description": "Find the maximum sum of any contiguous subarray of size k.",
+      "difficulty": "easy",
+      "tags": ["sliding-window", "array"],
+      "constraints": [
+        "Array length >= k",
+        "k > 0"
+      ],
+      "examples": [
+        {
+          "input": {
+            "arr": [2, 1, 5, 1, 3, 2],
+            "k": 3
+          },
+          "output": 9,
+          "explanation": "Subarray [5, 1, 3] has the maximum sum of 9"
+        }
+      ],
+      "testCases": [
+        {
+          "id": "test1",
+          "input": {
+            "arr": [2, 1, 5, 1, 3, 2],
+            "k": 3
+          },
+          "expectedOutput": 9,
+          "isHidden": false,
+          "isEdgeCase": false
+        }
+      ],
+      "solutions": [
+        {
+          "language": "java",
+          "code": "public int maxSumSubarray(int[] arr, int k) {\n    int windowSum = 0;\n    int maxSum = Integer.MIN_VALUE;\n    \n    // Calculate sum of first window\n    for (int i = 0; i < k; i++) {\n        windowSum += arr[i];\n    }\n    maxSum = windowSum;\n    \n    // Slide the window\n    for (int i = k; i < arr.length; i++) {\n        windowSum = windowSum - arr[i - k] + arr[i];\n        maxSum = Math.max(maxSum, windowSum);\n    }\n    \n    return maxSum;\n}",
+          "explanation": "Use sliding window to maintain sum of k elements and track maximum",
+          "timeComplexity": "O(n)",
+          "spaceComplexity": "O(1)",
+          "keyPoints": [
+            "Calculate initial window sum",
+            "Slide window by removing first element and adding new element",
+            "Track maximum sum seen"
+          ],
+          "commonMistakes": [
+            "Recalculating entire window sum each time",
+            "Not handling edge cases properly"
+          ]
+        }
+      ],
+      "hints": [
+        "You don't need to recalculate the entire sum for each window",
+        "Just add the new element and subtract the element leaving the window"
+      ],
+      "followUps": [
+        "What if k can be variable?",
+        "What if you need the actual subarray, not just the sum?",
+        "What if negative numbers are not allowed?"
+      ],
+      "relatedProblems": [
+        "longest-substring-without-repeating",
+        "minimum-window-substring"
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "language": "java",
+      "code": "// Fixed Size Sliding Window Template\npublic int fixedSlidingWindow(int[] arr, int k) {\n    int windowSum = 0;\n    int result = 0;\n    \n    // Initialize first window\n    for (int i = 0; i < k; i++) {\n        windowSum += arr[i];\n    }\n    result = windowSum;\n    \n    // Slide the window\n    for (int i = k; i < arr.length; i++) {\n        windowSum = windowSum - arr[i - k] + arr[i];\n        result = Math.max(result, windowSum);\n    }\n    \n    return result;\n}",
+      "explanation": "Template for fixed size sliding window problems",
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "keyPoints": [
+        "Initialize window with first k elements",
+        "Slide by removing leftmost and adding rightmost",
+        "Update result as needed"
+      ],
+      "commonMistakes": [
+        "Recalculating window sum from scratch",
+        "Off-by-one errors in indices",
+        "Not handling empty arrays"
+      ]
+    }
+  ],
+  "interviewFollowUps": {
+    "variations": [
+      "Variable size sliding window",
+      "Multiple windows simultaneously",
+      "Sliding window with constraints"
+    ],
+    "optimizations": [
+      "Early termination conditions",
+      "Space optimization for tracking",
+      "Handling edge cases efficiently"
+    ],
+    "boundaryScenarios": [
+      "Array smaller than window size",
+      "Window size equals array size",
+      "All elements are the same"
+    ],
+    "tradeoffQuestions": [
+      "Fixed vs variable window size",
+      "Time vs space complexity",
+      "Simple vs complex window conditions"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "mistake": "Recalculating window sum every time",
+      "correction": "Use the sliding technique: subtract the leaving element and add the entering element.",
+      "explanation": "This reduces time complexity from O(n*k) to O(n)."
+    },
+    {
+      "mistake": "Incorrect window boundaries",
+      "correction": "Carefully track window start and end indices.",
+      "explanation": "Off-by-one errors are common when managing window boundaries."
+    }
+  ],
+  "practiceProblems": {
+    "easy": [
+      {
+        "id": "average-subarray-k",
+        "title": "Average of Subarrays of Size K",
+        "description": "Find the average of all subarrays of size k.",
+        "difficulty": "easy",
+        "tags": ["sliding-window", "array"],
+        "constraints": [],
+        "examples": [],
+        "testCases": [],
+        "solutions": [],
+        "hints": [],
+        "followUps": [],
+        "relatedProblems": []
+      }
+    ],
+    "medium": [],
+    "hard": [],
+    "bugFixes": []
+  },
+  "xpReward": 100,
+  "prerequisites": [],
+  "nextRecommendations": [
+    "longest-substring-without-repeating",
+    "minimum-window-substring"
+  ],
+  "tags": [
+    "sliding-window",
+    "array",
+    "fundamental"
+  ],
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z"
+}
+
+
+
+
